@@ -55,11 +55,20 @@ main {
 header {
   text-align: center;
 
-  h1 {
+  h1, h1 span {
     font-size: 9rem;
     font-family: "Headline", serif;
     margin: 2rem 0;
   }
+}
+.word1 {
+  animation: 1s ease-out 0.5s 1 slideNameJonas both;
+}
+.word2 {
+  animation: 1s ease-out 1s 1 slideNameJonas both;
+}
+.word3 {
+  animation: 1s ease-out 1.5s 1 slideNameJonas both;
 }
 main {
   background-image: url(../images/Ringonly.svg);
@@ -80,6 +89,7 @@ main {
 
   .jonas {
     text-align: left;
+     animation: 1s ease-out 2s 1 slideNameJonas both;
 
     span {
       display: block;
@@ -96,6 +106,7 @@ main {
   .anika {
     margin-left: auto;
     text-align: right;
+    animation: 1s ease-out 2s 1 slideNameAnika both;
 
     span {
       display: block;
@@ -129,6 +140,7 @@ main {
   top: 0;
   transform: translateX(-50%);
   transition: top 1s ease-in-out;
+  animation: 1s ease-out 3s 1 showElement both;
 }
 .datum {
   margin: 0 auto;
@@ -136,6 +148,7 @@ main {
   text-align: center;
   transition: margin-top 1s ease-in-out;
   width: min-content;
+  animation: 1s ease-out 3s 1 showElement both;
 
   time span {
     font-size: 8rem;
@@ -153,6 +166,7 @@ main {
   background-color: #f5f5f5;
   border-radius: 0 0 5rem 5rem;
   position: relative;
+  animation: 1s ease-out 3s 1 showElement both;
 
   &:before {
     content: "";
@@ -190,5 +204,35 @@ main {
   }
   .content {
     padding: 0 2rem;
+  }
+}
+
+
+@keyframes slideNameJonas{
+  0% {
+    transform: translateX(-5rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slideNameAnika {
+  0% {
+    transform: translateX(5rem);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes showElement {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
