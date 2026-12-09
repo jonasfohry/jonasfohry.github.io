@@ -210,21 +210,21 @@ main {
 
 @keyframes slideNameJonas{
   0% {
-    transform: translateX(-5rem);
+    transform: translateY(-5rem);
     opacity: 0;
   }
   100% {
-    transform: translateX(0);
+    transform: translateY(0);
     opacity: 1;
   }
 }
 @keyframes slideNameAnika {
   0% {
-    transform: translateX(5rem);
+    transform: translateY(5rem);
     opacity: 0;
   }
   100% {
-    transform: translateX(0);
+    transform: translateY(0);
     opacity: 1;
   }
 }
