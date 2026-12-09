@@ -48,11 +48,13 @@ main {
   background-position: 50% 10rem;
   margin-bottom: 0;
   border-radius: 5rem;
-  }
+  transition: background-position 1s ease-in-out;
+}
 
 .content {
   padding: 0 5rem;
-}  
+  transition: padding 1s ease-in-out;
+}
 .namen {
   display: flex;
 
@@ -102,13 +104,17 @@ main {
   left: 50%;
   top: 0;
   transform: translateX(-50%);
+  transition: top 1s ease-in-out;
 }
 .datum {
   margin-top: 10rem;
   text-align: center;
+  transition: margin-top 1s ease-in-out;
+
   time span {
     font-size: 8rem;
     display: block;
+    transition: font-size 1s ease-in-out;
   }
 }
 .information {
@@ -129,7 +135,11 @@ main {
     height: 3rem;
     width: 100%;
     background-color: #f5f5f5;
-    background: linear-gradient(0deg,rgba(245, 245, 245, 1) 30%, rgba(245, 245, 245, 0) 100%);
+    background: linear-gradient(
+      0deg,
+      rgba(245, 245, 245, 1) 30%,
+      rgba(245, 245, 245, 0) 100%
+    );
   }
 
   p {
@@ -140,6 +150,10 @@ main {
 @media screen and (max-width: 768px) {
   .datum {
     margin-top: 20rem;
+
+    time span {
+      font-size: 7rem;
+    }
   }
   main {
     background-position: 50% 20rem;
