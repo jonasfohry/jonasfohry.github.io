@@ -1,4 +1,13 @@
+  let i = 0;
+  let text = "Save the Date";
+  let speed = 150;
+
 window.onload = (event) => {
+  setLinkID();
+  typeWriter();
+};
+
+function setLinkID() {
   const jewelLink = document.querySelector("#jewelLink");
 
   // Parameter der aktuellen Seite auslesen
@@ -12,5 +21,17 @@ window.onload = (event) => {
       targetUrl.searchParams.set(name, value);
     }
   jewelLink.href = targetUrl;  
-};
+}
 
+function typeWriter() {
+  if (i < text.length) {
+    if(i == 0) {
+      document.getElementById("headline").innerHTML = text.charAt(i);
+    }
+    else {
+    document.getElementById("headline").innerHTML += text.charAt(i);
+    }
+    i++;
+    setTimeout(typeWriter, speed);
+  }
+}
