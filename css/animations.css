@@ -1,0 +1,40 @@
+@keyframes zeichnen {
+  from {
+    stroke-dashoffset: 122%;
+    stroke-dasharray: 0 170%;
+  }
+  50% {
+    stroke-dasharray: 200 150%;
+  }
+  to {
+    stroke-dashoffset: -47%;
+    stroke-dasharray: 0 150%;
+  }
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0;
+      }
+  25% {
+    opacity: 0.8;
+  }    
+  50% {
+    opacity: 0.3;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes showElement {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

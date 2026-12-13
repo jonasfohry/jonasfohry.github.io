@@ -1,3 +1,4 @@
+@import "./animations.css";
 @font-face {
   font-family: "Headline";
   src: url("../fonts/Great_Vibes/GreatVibes-Regular.ttf");
@@ -16,94 +17,96 @@
   font-size: 10px;
 }
 
+/* LAYOUT STYLING */
 body {
-  font-family: "Content", sans-serif;
+  align-items: center;
   background: #f5f5f5;
   display: flex;
-  align-items: center;
-  min-height: calc(100vh - 2rem);
+  font-family: "Content", sans-serif;
   margin: 1rem;
+  min-height: calc(100vh - 2rem);
 }
 
-a {
+header,
+main {
+  margin: 3rem auto;
+  max-width: 960px;
+  position: relative;
+}
+
+header {
+  text-align: center;
+}
+
+main {
+  background-image: url(../images/Ringonly2.svg);
+  background-position: 50% 10rem;
+  background-repeat: no-repeat;
+  background-size: 768px auto;
+  border-radius: 5rem;
+  margin-bottom: 0;
+  transition: background-position 1s ease-in-out;
+
+  @media screen and (max-width: 768px) {
+    background-position: 50% 20rem;
+  }
+}
+
+/* TEXT ELEMENTS */
+#headline {
+    font-family: "Headline", serif;
+    font-size: 9rem;
+    margin: 2rem 0;
+  }
+
+.link {
   color: #000000;
   text-decoration: none;
 }
 
+/* CARD CONTENT */
 .card {
-  font-family: "Content", sans-serif;
-  color: #000000;
   background: #f5f5f5;
   background: radial-gradient(
     circle,
     rgba(245, 245, 245, 1) 25%,
     rgba(216, 201, 240, 1) 100%
   );
-  max-width: 960px;
+  border-radius: 5rem;
   box-shadow: 0 0 15px 2px #9e9e9e;
-  border-radius: 5rem;
+  color: #000000;
+  font-family: "Content", sans-serif;
   margin: 0 auto;
-}
-
-header,
-main {
   max-width: 960px;
-  margin: 3rem auto;
-  position: relative;
-}
-
-header {
-  text-align: center;
-
-  h1,
-  h1 span {
-    font-size: 9rem;
-    font-family: "Headline", serif;
-    margin: 2rem 0;
-  }
-}
-main {
-  background-image: url(../images/Ringonly2.svg);
-  background-repeat: no-repeat;
-  background-size: 768px auto;
-  background-position: 50% 10rem;
-  margin-bottom: 0;
-  border-radius: 5rem;
-  transition: background-position 1s ease-in-out;
 }
 
 .content {
   padding: 0 5rem;
   transition: padding 1s ease-in-out;
+
+  @media screen and (max-width: 768px) {
+    padding: 0 2rem;
+  }
 }
+
 .namen {
   display: flex;
 
   .jonas {
-    text-align: left;
     animation: 2s ease-out 2s 1 showElement both;
-
-    span {
-      display: block;
-      font-size: 6rem;
-      font-family: "Names", cursive;
-      line-height: 1;
-
-      + span {
-        display: block;
-        font-size: 3rem;
-      }
-    }
+    text-align: left;
   }
   .anika {
+    animation: 2s ease-out 2s 1 showElement both;
     margin-left: auto;
     text-align: right;
-    animation: 2s ease-out 2s 1 showElement both;
-
+  }
+  .jonas, 
+  .anika {
     span {
       display: block;
-      font-size: 6rem;
       font-family: "Names", cursive;
+      font-size: 6rem;
       line-height: 1;
 
       + span {
@@ -113,65 +116,53 @@ main {
     }
   }
 }
-.ring {
-  position: absolute;
-  top: 12%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-.ringonly {
-  width: 300px;
-  height: 300px;
-  display: none;
-}
-.gemonly {
-  width: 200px;
-  height: 200px;
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translateX(-50%);
-  transition: top 1s ease-in-out;
-}
 .datum {
+  animation: 2s ease-out 2s 1 showElement both;
+  font-family: "Headline";
   margin: 0 auto;
   margin-top: 10rem;
   text-align: center;
   transition: margin-top 1s ease-in-out;
   width: min-content;
-  animation: 2s ease-out 2s 1 showElement both;
-  font-family: "Headline";
+
+  @media screen and (max-width: 768px) {
+    margin-top: 20rem;
+  }
 
   time span {
-    font-size: 10rem;
     display: block;
-    transition: font-size 1s ease-in-out;
+    font-size: 10rem;
     line-height: 1;
+    transition: font-size 1s ease-in-out;
+
+    @media screen and (max-width: 768px) {
+      font-size: 7rem;
+    }
   }
 }
 .information {
-  padding: 3rem;
-  padding-top: 1rem;
-  margin-top: 3rem;
-  font-size: 2rem;
-  text-align: center;
   background-color: #f5f5f5;
   border-radius: 0 0 5rem 5rem;
+  font-size: 2rem;
+  margin-top: 3rem;
+  padding: 3rem;
+  padding-top: 1rem;
   position: relative;
+  text-align: center;
 
   &:before {
-    content: "";
-    position: absolute;
-    top: -3rem;
-    left: 0;
-    height: 3rem;
-    width: 100%;
     background-color: #f5f5f5;
     background: linear-gradient(
       0deg,
       rgba(245, 245, 245, 1) 30%,
       rgba(245, 245, 245, 0) 100%
     );
+    content: "";
+    height: 3rem;
+    left: 0;
+    position: absolute;
+    top: -3rem;
+    width: 100%;
   }
 
   p {
@@ -179,11 +170,26 @@ main {
   }
 }
 
+
+/* IMAGES AND ANIMATIONS */
+.gemonly {
+  height: 200px;
+  left: 50%;
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  transition: top 1s ease-in-out;
+  width: 200px;
+
+  @media screen and (max-width: 768px) {
+     top: 10rem;
+  }
+}
 .sparkle {
-  stroke-dasharray: 0 170%;
-  stroke-dashoffset: 122%;
   animation: zeichnen 2s ease-in-out both;
   animation-delay: 1s;
+  stroke-dasharray: 0 170%;
+  stroke-dashoffset: 122%;
 }
 .sparkle2 {
   animation: sparkle 1s ease-in-out both;
@@ -209,84 +215,4 @@ main {
 }
 .sparkle9 {
   animation-delay: 2.5s;
-}
-
-@keyframes zeichnen {
-  from {
-    stroke-dashoffset: 122%;
-    stroke-dasharray: 0 170%;
-  }
-  50% {
-    stroke-dasharray: 200 150%;
-  }
-  to {
-    stroke-dashoffset: -47%;
-    stroke-dasharray: 0 150%;
-  }
-}
-
-@keyframes sparkle {
-  from {
-    opacity: 0;
-      }
-  25% {
-    opacity: 0.8;
-  }    
-  50% {
-    opacity: 0.3;
-  }
-  75% {
-    opacity: 0.9;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@media screen and (max-width: 768px) {
-  .datum {
-    margin-top: 20rem;
-
-    time span {
-      font-size: 7rem;
-    }
-  }
-  main {
-    background-position: 50% 20rem;
-  }
-  .gemonly {
-    top: 10rem;
-  }
-  .content {
-    padding: 0 2rem;
-  }
-}
-
-@keyframes slideNameJonas {
-  0% {
-    transform: translateY(-5rem);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes slideNameAnika {
-  0% {
-    transform: translateY(5rem);
-    opacity: 0;
-  }
-  100% {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-@keyframes showElement {
-  0% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
-  }
 }
